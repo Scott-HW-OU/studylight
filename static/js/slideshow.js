@@ -1,23 +1,22 @@
-// StudyLight slideshow.js — kokoro-js TTS and slide playback
+// StudyLight slideshow.js — Web Speech API TTS and slide playback
 
-import { KokoroTTS } from 'https://cdn.jsdelivr.net/npm/kokoro-js@1.1.1/dist/kokoro.js';
-
-let tts = null;
 let playbackState = {
   isPlaying: false,
-  currentAudio: null,
-  nextAudio: null
+  utterance: null
 };
 
 // Called from app.js when slideshow screen is shown
-window.initSlideshow = async function() {
-  // Reset state
-  playbackState = { isPlaying: false, currentAudio: null, nextAudio: null };
+window.initSlideshow = function() {
+  playbackState = { isPlaying: false, utterance: null };
   state.currentSlide = 0;
 
   // Populate original text card
   const originalEl = document.getElementById('slideshow-original');
   if (originalEl) originalEl.textContent = state.originalText;
+
+  // Hide kokoro loader (not needed)
+  const loader = document.getElementById('kokoro-loader');
+  if (loader) loader.style.display = 'none';
 
   // Render first slide
   renderSlide(0);
@@ -26,23 +25,7 @@ window.initSlideshow = async function() {
   document.getElementById('btn-play').disabled = false;
   document.getElementById('btn-pause').disabled = true;
   document.getElementById('btn-back-slideshow').style.display = 'none';
-
-  // Init kokoro if not already done
-  if (!tts) {
-    await initKokoro();
-  }
 };
-
-async function initKokoro() {
-  const loader = document.getElementById('kokoro-loader');
-  if (loader) loader.style.display = 'block';
-
-  tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', {
-    dtype: 'q8'
-  });
-
-  if (loader) loader.style.display = 'none';
-}
 
 function renderSlide(index) {
   if (!state.sections || index >= state.sections.length) return;
@@ -57,24 +40,7 @@ function renderSlide(index) {
   }
 }
 
-async function generateAudio(index) {
-  if (!tts || !state.sections || index >= state.sections.length) return null;
-  const section = state.sections[index];
-  const text = section.plain_text + ' ' + section.analogy;
-
-  try {
-    const audio = await tts.generate(text, { voice: 'af_heart' });
-    const blob = audio.toBlob();
-    const url = URL.createObjectURL(blob);
-    const audioEl = new Audio(url);
-    return audioEl;
-  } catch (e) {
-    console.error('TTS generation error:', e);
-    return null;
-  }
-}
-
-async function playSlide(index) {
+function playSlide(index) {
   if (!state.sections || index >= state.sections.length) {
     // Loop complete
     document.getElementById('btn-back-slideshow').style.display = 'inline-block';
@@ -87,34 +53,19 @@ async function playSlide(index) {
 
   renderSlide(index);
 
-  // Use pre-generated audio if available, otherwise generate now
-  let audioEl = playbackState.nextAudio;
-  if (!audioEl) {
-    audioEl = await generateAudio(index);
-  }
-  playbackState.nextAudio = null;
+  const section = state.sections[index];
+  const text = section.plain_text + ' ' + section.analogy;
 
-  if (!audioEl) {
-    // Skip to next if TTS failed
-    state.currentSlide++;
-    playSlide(state.currentSlide);
-    return;
-  }
-
-  playbackState.currentAudio = audioEl;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 0.95;
+  utterance.pitch = 1;
+  playbackState.utterance = utterance;
   playbackState.isPlaying = true;
 
   document.getElementById('btn-play').disabled = true;
   document.getElementById('btn-pause').disabled = false;
 
-  // Pre-generate next slide audio in background
-  if (index + 1 < state.sections.length) {
-    generateAudio(index + 1).then(a => { playbackState.nextAudio = a; });
-  }
-
-  audioEl.play();
-
-  audioEl.onended = () => {
+  utterance.onend = () => {
     if (!playbackState.isPlaying) return;
 
     // Fade out current slide
@@ -129,6 +80,8 @@ async function playSlide(index) {
       playSlide(state.currentSlide);
     }, 600);
   };
+
+  window.speechSynthesis.speak(utterance);
 }
 
 // Wire up controls once DOM is ready
@@ -146,8 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnPause) {
     btnPause.addEventListener('click', () => {
-      if (playbackState.currentAudio) {
-        playbackState.currentAudio.pause();
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
         playbackState.isPlaying = false;
         btnPlay.disabled = false;
         btnPause.disabled = true;
@@ -157,10 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnStop) {
     btnStop.addEventListener('click', () => {
-      if (playbackState.currentAudio) {
-        playbackState.currentAudio.pause();
-        playbackState.currentAudio = null;
-      }
+      window.speechSynthesis.cancel();
       playbackState.isPlaying = false;
       showScreen('results');
     });
@@ -168,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnBack) {
     btnBack.addEventListener('click', () => {
+      window.speechSynthesis.cancel();
       showScreen('results');
     });
   }

@@ -13,7 +13,10 @@ app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-client = openai.AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = openai.AsyncOpenAI(
+    api_key=os.getenv("OPENAI_API_KEY"),
+    base_url="https://api.groq.com/openai/v1"
+)
 
 
 class ExplainRequest(BaseModel):
@@ -68,7 +71,7 @@ Study material:
 {text}"""
 
     response = await client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="llama-3.3-70b-versatile",
         response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": system_prompt},
@@ -94,7 +97,8 @@ async def generate_explanation(text: str):
     except openai.APIConnectionError:
         yield sse_event({"type": "error", "kind": "network"})
         return
-    except Exception:
+    except Exception as e:
+        print(f"ERROR in call_openai: {type(e).__name__}: {e}")
         yield sse_event({"type": "error", "kind": "application"})
         return
 
