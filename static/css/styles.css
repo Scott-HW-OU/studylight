@@ -133,3 +133,8 @@ textarea:focus {
 textarea.placeholder-error::placeholder {
   color: #e53e3e;
 }
+
+@keyframes kokoroPulse {
+  0%, 100% { width: 20%; }
+  50% { width: 80%; }
+}

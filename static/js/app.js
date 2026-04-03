@@ -14,6 +14,12 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
   const target = document.getElementById('screen-' + id);
   if (target) target.style.display = 'flex';
+
+  // Populate results screen when navigating to it
+  if (id === 'results') {
+    const summaryEl = document.getElementById('results-summary');
+    if (summaryEl) summaryEl.textContent = state.summary;
+  }
 }
 
 // --- Theme ---
@@ -42,6 +48,45 @@ function resetState() {
 }
 
 // --- Input validation ---
+
+function renderTextScreen() {
+  // Populate original text
+  const originalEl = document.getElementById('text-original');
+  if (originalEl) originalEl.textContent = state.originalText;
+
+  // Populate summary + sections
+  const sectionsEl = document.getElementById('text-sections');
+  if (!sectionsEl) return;
+  sectionsEl.innerHTML = '';
+
+  state.sections.forEach(section => {
+    const div = document.createElement('div');
+    div.style.marginBottom = '1.5rem';
+
+    const heading = document.createElement('h3');
+    heading.textContent = section.heading;
+    heading.style.marginBottom = '0.5rem';
+
+    const plainText = document.createElement('p');
+    plainText.textContent = section.plain_text;
+    plainText.style.lineHeight = '1.7';
+    plainText.style.marginBottom = '0.75rem';
+    plainText.style.color = 'var(--text-primary)';
+
+    const analogy = document.createElement('blockquote');
+    analogy.textContent = section.analogy;
+    analogy.style.borderLeft = '3px solid var(--text-secondary)';
+    analogy.style.paddingLeft = '1rem';
+    analogy.style.color = 'var(--text-secondary)';
+    analogy.style.fontStyle = 'italic';
+    analogy.style.margin = '0';
+
+    div.appendChild(heading);
+    div.appendChild(plainText);
+    div.appendChild(analogy);
+    sectionsEl.appendChild(div);
+  });
+}
 
 function validateInput(text) {
   if (!text || text.trim().length === 0) {
@@ -88,6 +133,12 @@ document.addEventListener('DOMContentLoaded', () => {
     btnFinishedContinue.addEventListener('click', () => {
       document.getElementById('popup-finished').style.display = 'none';
       resetState();
+      const ta = document.getElementById('input-textarea');
+      if (ta) ta.value = '';
+      const cc = document.getElementById('input-char-count');
+      if (cc) cc.textContent = '0 characters';
+      const em = document.getElementById('input-error-msg');
+      if (em) em.textContent = '';
       showScreen('input');
     });
   }
@@ -146,6 +197,48 @@ document.addEventListener('DOMContentLoaded', () => {
       errorMsg.textContent = '';
       state.originalText = text;
       startExplainer(text);
+    });
+  }
+
+  // Results screen — "Finished" button
+  const btnFinishedFromResults = document.getElementById('btn-finished-from-results');
+  if (btnFinishedFromResults) {
+    btnFinishedFromResults.addEventListener('click', () => {
+      document.getElementById('popup-finished').style.display = 'flex';
+    });
+  }
+
+  // Results screen — navigate to text screen
+  const btnGoText = document.getElementById('btn-go-text');
+  if (btnGoText) {
+    btnGoText.addEventListener('click', () => {
+      renderTextScreen();
+      showScreen('text');
+    });
+  }
+
+  // Results screen — navigate to slideshow
+  const btnGoSlideshow = document.getElementById('btn-go-slideshow');
+  if (btnGoSlideshow) {
+    btnGoSlideshow.addEventListener('click', () => {
+      showScreen('slideshow');
+      initSlideshow();
+    });
+  }
+
+  // Text screen — "Finished" button
+  const btnFinishedFromText = document.getElementById('btn-finished-from-text');
+  if (btnFinishedFromText) {
+    btnFinishedFromText.addEventListener('click', () => {
+      document.getElementById('popup-finished').style.display = 'flex';
+    });
+  }
+
+  // Text screen — "Back" button
+  const btnBackFromText = document.getElementById('btn-back-from-text');
+  if (btnBackFromText) {
+    btnBackFromText.addEventListener('click', () => {
+      showScreen('results');
     });
   }
 });

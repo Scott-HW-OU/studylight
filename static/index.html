@@ -60,18 +60,82 @@
   </div>
 
   <div id="screen-results" class="screen" style="display:none">
-    <h1>StudyLight</h1>
-    <p>Results screen</p>
+    <div style="width:100%;max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+        <h1 style="font-size:2rem;margin:0;">StudyLight</h1>
+        <button id="btn-finished-from-results" style="font-size:0.9rem;padding:0.5rem 1rem;">Finished</button>
+      </div>
+      <div class="glass-card" style="margin-bottom:2rem;">
+        <p id="results-summary" style="line-height:1.7;color:var(--text-primary);"></p>
+      </div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button id="btn-go-text" style="font-size:1rem;padding:0.9rem 2rem;background:var(--bg-secondary);border-color:var(--glass-border);">
+          Read it instead
+        </button>
+        <button id="btn-go-slideshow" style="font-size:1rem;padding:0.9rem 2rem;background:var(--bg-secondary);border-color:var(--glass-border);">
+          Take me to the video
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="screen-text" class="screen" style="display:none">
-    <h1>StudyLight</h1>
-    <p>Text screen</p>
+    <div style="width:100%;max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+        <h1 style="font-size:2rem;margin:0;">StudyLight</h1>
+        <button id="btn-finished-from-text" style="font-size:0.9rem;padding:0.5rem 1rem;">Finished</button>
+      </div>
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.75rem;">Original</p>
+        <p id="text-original" style="line-height:1.7;color:var(--text-primary);white-space:pre-wrap;"></p>
+      </div>
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.75rem;">Simple English</p>
+        <div id="text-sections"></div>
+      </div>
+      <div style="text-align:center;margin-top:1rem;">
+        <button id="btn-back-from-text" style="font-size:1rem;padding:0.9rem 2rem;background:var(--bg-secondary);border-color:var(--glass-border);">
+          Back
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="screen-slideshow" class="screen" style="display:none">
-    <h1>StudyLight</h1>
-    <p>Slideshow screen</p>
+    <div style="width:100%;max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+        <h1 style="font-size:2rem;margin:0;">StudyLight</h1>
+      </div>
+
+      <!-- Original text card -->
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.75rem;">Original</p>
+        <p id="slideshow-original" style="line-height:1.7;color:var(--text-primary);white-space:pre-wrap;max-height:150px;overflow-y:auto;"></p>
+      </div>
+
+      <!-- Kokoro loader (hidden until init) -->
+      <div id="kokoro-loader" style="display:none;text-align:center;margin-bottom:1.5rem;">
+        <p style="color:var(--text-secondary);margin-bottom:0.75rem;">Loading voice...</p>
+        <div class="progress-bar" style="max-width:300px;margin:0 auto;">
+          <div id="kokoro-loader-fill" class="progress-bar-fill" style="width:0%;animation:kokoroPulse 1.5s ease-in-out infinite;"></div>
+        </div>
+      </div>
+
+      <!-- Slide display -->
+      <div id="slide-display" style="min-height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+        <div id="current-slide" class="glass-card slide" style="width:100%;text-align:center;">
+          <h2 id="slide-heading" style="font-size:1.8rem;margin:0;"></h2>
+        </div>
+      </div>
+
+      <!-- Playback controls -->
+      <div style="display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;">
+        <button id="btn-play" style="padding:0.75rem 1.5rem;background:var(--bg-secondary);border-color:var(--glass-border);">▶ Play</button>
+        <button id="btn-pause" style="padding:0.75rem 1.5rem;" disabled>⏸ Pause</button>
+        <button id="btn-stop" style="padding:0.75rem 1.5rem;">⏹ Stop</button>
+        <button id="btn-back-slideshow" style="display:none;padding:0.75rem 1.5rem;background:var(--bg-secondary);border-color:var(--glass-border);">← Back</button>
+      </div>
+    </div>
   </div>
 
   <!-- Popups -->
