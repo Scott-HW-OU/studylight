@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StudyLight</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/static/css/styles.css">
 </head>
 <body data-theme="dark">
 
@@ -23,13 +23,40 @@
   </div>
 
   <div id="screen-input" class="screen" style="display:none">
-    <h1>StudyLight</h1>
-    <p>Input screen</p>
+    <div style="width:100%;max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+        <h1 style="font-size:2rem;margin:0;">StudyLight</h1>
+        <button id="btn-finished-from-input" style="font-size:0.9rem;padding:0.5rem 1rem;">Finished</button>
+      </div>
+      <p style="color:var(--text-secondary);margin-bottom:1rem;">
+        Please paste your text below then press the 'Explain it to me' button
+      </p>
+      <textarea
+        id="input-textarea"
+        rows="10"
+        placeholder="Paste your text here..."
+        style="width:100%;padding:1rem;border-radius:12px;border:1px solid var(--glass-border);font-size:1rem;font-family:inherit;resize:vertical;background:#ffffff;color:#1a1a1a;"
+      ></textarea>
+      <p id="input-char-count" style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.4rem;text-align:right;">0 characters</p>
+      <p id="input-error-msg" style="color:#ff6b6b;font-size:0.9rem;margin-top:0.5rem;min-height:1.2em;"></p>
+      <div style="margin-top:1rem;text-align:center;">
+        <button id="btn-explain" style="font-size:1.1rem;padding:1rem 2.5rem;background:var(--bg-secondary);border-color:var(--glass-border);">
+          Explain it to me
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="screen-loading" class="screen" style="display:none">
-    <h1>StudyLight</h1>
-    <p>Loading screen</p>
+    <div style="width:100%;max-width:500px;text-align:center;">
+      <h1 style="font-size:2rem;margin-bottom:0.5rem;">StudyLight</h1>
+      <p style="color:var(--text-secondary);margin-bottom:2rem;">The explainer is working — your explanation is on its way</p>
+      <div class="progress-bar">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <p id="progress-task" style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.5rem;">Starting...</p>
+      <div id="tictactoe-container" style="display:none;margin-top:2rem;"></div>
+    </div>
   </div>
 
   <div id="screen-results" class="screen" style="display:none">
@@ -64,10 +91,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/app.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/tictactoe.js"></script>
-  <script src="js/slideshow.js" type="module"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/tictactoe.js"></script>
+  <script src="/static/js/slideshow.js" type="module"></script>
 
 </body>
 </html>
