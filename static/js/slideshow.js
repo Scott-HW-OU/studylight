@@ -1,0 +1,1 @@
+// StudyLight slideshow.js

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyLight</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Screens -->
+  <div id="screen-welcome" class="screen">
+    <button id="btn-theme-toggle" style="position:absolute;top:1.5rem;right:1.5rem;">🌙 Dark</button>
+    <div style="text-align:center;max-width:600px;">
+      <h1 style="font-size:3rem;margin-bottom:0.5rem;">StudyLight</h1>
+      <p style="color:var(--text-secondary);font-size:1.2rem;margin-bottom:2.5rem;">
+        Paste your study material. Get a plain English breakdown with everyday analogies — and an animated slideshow with voiceover.
+      </p>
+      <button id="btn-launch" style="font-size:1.1rem;padding:1rem 2.5rem;background:var(--bg-secondary);border-color:var(--glass-border);">
+        Launch Concept Explainer
+      </button>
+    </div>
+  </div>
+
+  <div id="screen-input" class="screen" style="display:none">
+    <h1>StudyLight</h1>
+    <p>Input screen</p>
+  </div>
+
+  <div id="screen-loading" class="screen" style="display:none">
+    <h1>StudyLight</h1>
+    <p>Loading screen</p>
+  </div>
+
+  <div id="screen-results" class="screen" style="display:none">
+    <h1>StudyLight</h1>
+    <p>Results screen</p>
+  </div>
+
+  <div id="screen-text" class="screen" style="display:none">
+    <h1>StudyLight</h1>
+    <p>Text screen</p>
+  </div>
+
+  <div id="screen-slideshow" class="screen" style="display:none">
+    <h1>StudyLight</h1>
+    <p>Slideshow screen</p>
+  </div>
+
+  <!-- Popups -->
+  <div id="popup-disclaimer" class="popup-overlay" style="display:none">
+    <div class="popup-box">
+      <p>StudyLight uses AI to generate explanations. AI can make mistakes — always verify important information with your original source material.</p>
+      <button id="btn-disclaimer-ok">OK</button>
+    </div>
+  </div>
+
+  <div id="popup-finished" class="popup-overlay" style="display:none">
+    <div class="popup-box">
+      <p>Your content will be lost if you continue.</p>
+      <button id="btn-finished-continue">Continue</button>
+      <button id="btn-finished-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/tictactoe.js"></script>
+  <script src="js/slideshow.js" type="module"></script>
+
+</body>
+</html>
